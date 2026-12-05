@@ -1,0 +1,16 @@
+label,name,type,reference_or_choices,max_length,mandatory,notes
+Number,number,Auto Number,Prefix=SITS; Start=1000,,yes,Configure as the table number field if available
+Short Description,short_description,String,,160,yes,Brief incident summary
+Description,description,String,,4000,no,Full incident details
+Caller,caller,Reference,sys_user,,yes,Person reporting the incident
+Category,category,Choice,hardware|software|network|access|other,,yes,Used for automatic assignment
+Subcategory,subcategory,String,,100,no,Optional category detail
+Impact,impact,Choice,1=High|2=Medium|3=Low,,yes,Incident impact
+Urgency,urgency,Choice,1=High|2=Medium|3=Low,,yes,Incident urgency
+Priority,priority,Choice,1=Critical|2=High|3=Moderate|4=Low|5=Planning,,yes,Calculated by business rule; read-only on form recommended
+State,state,Choice,1=New|2=In Progress|3=On Hold|6=Resolved|7=Closed|8=Canceled,,yes,Incident lifecycle
+Assignment Group,assignment_group,Reference,sys_user_group,,no,Set automatically based on category
+Assigned To,assigned_to,Reference,sys_user,,no,Technician assigned to incident
+Resolution Notes,resolution_notes,String,,4000,no,Required when resolving
+Resolved At,resolved_at,Date/Time,,,no,Set automatically
+Resolved By,resolved_by,Reference,sys_user,,no,Set automatically
